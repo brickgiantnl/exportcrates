@@ -11,7 +11,7 @@ Losstaand van het kistenportal — eigen domein **exportcrates.nl**.
 
 De app is volledig **statisch** (geen server, geen database nodig). Twee manieren:
 
-1. **Dubbelklikken** op `index.html` — werkt direct in de browser.
+1. **Dubbelklikken** op `index.html` (homepage) of `kistadviseur.html` — werkt direct in de browser.
 2. **Met een mini-webserver** (aanbevolen, voorkomt browserbeperkingen):
    ```
    npx serve .
@@ -26,7 +26,12 @@ De app is volledig **statisch** (geen server, geen database nodig). Twee maniere
 
 | Bestand | Doel |
 |---|---|
-| `index.html` | App-shell + adviseur-wizard |
+| `index.html` | Homepage van het kennisplatform |
+| `kistadviseur.html` | App-shell + adviseur-wizard |
+| `site.css`, `site.js` | Huisstijl en gedeelde kop/voet van de publieke pagina's |
+| `kennisbank/` | Kennisartikelen: verpakken, stuwen en lashen, vervoer, documenten |
+| `tools/` | Gratis tools: containermaten, Incoterms-wijzer |
+| `portaal.html`, `contact.html` | Klantenportaal (aankondiging) en contact |
 | `app.js` | Schermlogica + keuzeregels (CONFIG bovenin) |
 | `engine.js` | Rekenmotor (uitwendige maat, gewicht, zaaglijst) — gevalideerd voor KS322 |
 | `app.css` | Huisstijl |
@@ -41,7 +46,7 @@ Geen build-stap nodig. Publiceer de **hele map** als statische site:
 
 Daarna domein `exportcrates.nl` koppelen via het hosting-dashboard + DNS.
 
-**Belangrijk — cache-busting:** de scripts/stylesheet in `index.html` hebben een
+**Belangrijk — cache-busting:** de scripts/stylesheet in `kistadviseur.html` (en `?v=` op `site.css`/`site.js` in de publieke pagina's) hebben een
 `?v=…`-versie. **Hoog die op bij elke wijziging** (bijv. de datum + een letter),
 anders laden terugkerende bezoekers de oude (gecachete) versie.
 

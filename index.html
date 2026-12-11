@@ -3,219 +3,65 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Export Crates — kisten ontwikkelen, tekenen & bestellen</title>
-  <meta name="description" content="Export Crates adviseert op basis van uw product, bestemming en vrachtsoort het juiste exportkisttype — met ontwerp, tekening, optimalisatie en prijs." />
+  <title>Export Crates — kennis en tools voor exportverpakking en logistiek</title>
+  <meta name="description" content="Praktische kennis en tools over verpakken, stuwen, lashen, vervoer en exportdocumenten. Uit de praktijk van Export Packing, voor iedereen in de logistiek en de maakindustrie." />
   <meta name="theme-color" content="#1f6b4a" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <!-- Deel-weergave (link delen in WhatsApp, e-mail, social) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Export Crates" />
-  <meta property="og:description" content="Van product naar het juiste exportkisttype — met ontwerp, tekening, optimalisatie en prijs." />
-  <meta property="og:site_name" content="Export Crates" />
-  <link rel="stylesheet" href="app.css?v=20261009a" />
+  <meta property="og:description" content="Kennis en tools voor verpakken, stuwen, lashen, vervoer en exportdocumenten." />
+  <link rel="stylesheet" href="site.css?v=20261211a" />
 </head>
-<body>
-  <!-- Topbar -->
-  <header class="topbar">
-    <div class="merk">
-      <div class="merk-logo">▣</div>
-      <div>
-        <div class="merk-naam">Export&nbsp;Crates</div>
-        <div class="merk-sub">kisten ontwikkelen · tekenen · optimaliseren · bestellen</div>
-      </div>
-    </div>
-    <div class="topbar-spacer"></div>
-    <div class="topbar-acties">
-      <button class="btn ghost" id="btn-print">Afdrukken</button>
-    </div>
-  </header>
+<body data-root="" data-nav="home">
+  <div id="site-kop"></div>
 
-  <!-- Module-navigatie -->
-  <nav class="modnav" id="modnav">
-    <button data-mod="ontwikkelen" class="actief"><span class="ic">🧭</span> Adviseur</button>
-    <button data-mod="tekenen" disabled><span class="ic">📐</span> Tekenen <span class="badge">in advies</span></button>
-    <button data-mod="optimaliseren"><span class="ic">📦</span> Optimaliseren</button>
-    <button data-mod="bestellen" disabled><span class="ic">🧾</span> Bestellen <span class="badge">binnenkort</span></button>
-  </nav>
-
-  <!-- ===================== MODULE: ADVISEUR (wizard) ===================== -->
-  <main class="wrap" id="mod-ontwikkelen">
-    <div class="module-kop">
-      <h2>Kist-adviseur</h2>
-      <p>Geef het product, de bestemming en de vrachtsoort. De app stelt een kisttype voor, met ontwerp, tekening, optimalisatie en kostprijs.</p>
-    </div>
-
-    <!-- Stepper -->
-    <ol class="stepper" id="stepper">
-      <li data-step="1" class="actief"><span class="n">1</span> Product</li>
-      <li data-step="2"><span class="n">2</span> Bestemming &amp; vracht</li>
-      <li data-step="3"><span class="n">3</span> Advies</li>
-    </ol>
-
-    <!-- STAP 1: PRODUCT -->
-    <section class="stap" id="stap-1">
-      <div class="config-grid">
-        <div class="kaart">
-          <div class="kaart-kop">Producttekening</div>
-          <div class="kaart-body">
-            <div class="upload" id="upload-zone">
-              <input type="file" id="f-tekening" accept="image/*,application/pdf" hidden />
-              <div id="upload-leeg">
-                <div class="ic">📄⬆️</div>
-                <p>Sleep een tekening hierheen of <button type="button" class="link" id="btn-kies">kies een bestand</button></p>
-                <p class="muted small">Afbeelding of PDF. De maten vul je hieronder in; automatisch uitlezen volgt later.</p>
-              </div>
-              <div id="upload-preview" class="hidden">
-                <div id="tekening-prev"></div>
-                <div class="muted small" id="tekening-naam"></div>
-                <div class="upload-acties">
-                  <button type="button" class="btn ghost small-btn" id="btn-meten">📐 Maten uitlezen</button>
-                  <button type="button" class="link" id="btn-verwijder-tek">Verwijderen</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="kaart">
-          <div class="kaart-kop">Product­gegevens</div>
-          <div class="kaart-body">
-            <div class="veld">
-              <label>Afmetingen product <span class="hint">(cm, L×B×H)</span></label>
-              <div class="rij3">
-                <input type="number" id="p-l" placeholder="Lengte" min="1" step="0.1" value="120" />
-                <input type="number" id="p-b" placeholder="Breedte" min="1" step="0.1" value="80" />
-                <input type="number" id="p-h" placeholder="Hoogte" min="1" step="0.1" value="90" />
-              </div>
-            </div>
-            <div class="rij2">
-              <div class="veld">
-                <label for="p-gewicht">Gewicht product <span class="hint">(kg)</span></label>
-                <input type="number" id="p-gewicht" min="0" step="1" value="350" />
-              </div>
-              <div class="veld">
-                <label for="p-aantal">Aantal kisten</label>
-                <input type="number" id="p-aantal" min="1" step="1" value="1" />
-              </div>
-            </div>
-            <div class="veld">
-              <label for="p-oms">Omschrijving product <span class="hint">(optioneel)</span></label>
-              <input type="text" id="p-oms" placeholder="Bijv. machineframe, motor, …" />
-            </div>
-            <div class="stap-acties">
-              <span></span>
-              <button class="btn primair" id="naar-2">Volgende →</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAP 2: BESTEMMING & VRACHT -->
-    <section class="stap hidden" id="stap-2">
-      <div class="kaart" style="max-width:640px">
-        <div class="kaart-kop">Bestemming &amp; vrachtsoort</div>
-        <div class="kaart-body">
-          <div class="veld">
-            <label for="b-bestemming">Bestemming <span class="hint">(land / haven / luchthaven)</span></label>
-            <input type="text" id="b-bestemming" placeholder="Bijv. Shanghai, China" />
-          </div>
-          <div class="veld">
-            <label>Vrachtsoort</label>
-            <div class="keuze-rij">
-              <label class="keuze"><input type="radio" name="vracht" value="zee" checked /><span><strong>🚢 Zeevracht</strong><br><span class="muted small">Sterker, vochtbestendig, ISPM-15</span></span></label>
-              <label class="keuze"><input type="radio" name="vracht" value="lucht" /><span><strong>✈️ Luchtvracht</strong><br><span class="muted small">Zo licht mogelijk (volumegewicht)</span></span></label>
-            </div>
-          </div>
-          <div class="stap-acties">
-            <button class="btn ghost" id="terug-1">← Terug</button>
-            <button class="btn primair" id="naar-3">Advies tonen →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAP 3: ADVIES -->
-    <section class="stap hidden" id="stap-3">
-      <div id="advies-inhoud"></div>
-      <div class="stap-acties" style="max-width:1180px;margin-top:18px">
-        <button class="btn ghost" id="terug-2">← Terug</button>
-        <button class="btn ghost" id="opnieuw">Opnieuw beginnen</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== PLACEHOLDER-MODULES ===================== -->
-  <main class="wrap hidden" id="mod-tekenen">
-    <div class="binnenkort"><div class="ic">📐</div><h3>Tekenen</h3><p>Zit nu verwerkt in het advies. Een losse teken-/ontwerpmodule volgt.</p></div>
-  </main>
-  <main class="wrap hidden" id="mod-optimaliseren">
-    <div class="module-kop">
-      <h2>Zaagplan</h2>
-      <p>Materiaalbehoefte en zaagplan voor de geadviseerde kist: hout afkorten uit voorraadlengtes en multiplexpanelen nesten op platen.</p>
-    </div>
-    <details class="kaart aannames" style="margin-bottom:18px">
-      <summary class="kaart-kop">⚙️ Zaag-instellingen</summary>
-      <div class="kaart-body">
-        <div class="rij3">
-          <div class="veld"><label>Voorraadlengtes hout (cm)</label><input type="text" id="opt-voorraad" value="300, 400, 500"></div>
-          <div class="veld"><label>Plaat lengte × breedte (cm)</label><input type="text" id="opt-plaat" value="244 x 122"></div>
-          <div class="veld"><label>Zaagsnede (cm)</label><input type="number" id="opt-kerf" value="0.4" step="0.1" min="0"></div>
-        </div>
-      </div>
-    </details>
-    <div id="opt-inhoud"></div>
-  </main>
-  <main class="wrap hidden" id="mod-bestellen">
-    <div class="binnenkort"><div class="ic">🧾</div><h3>Bestellen</h3><p>De bestelflow — wordt later overgezet vanuit het huidige portaal.</p></div>
-  </main>
-
-  <!-- ?v=… = cache-busting: bump deze datum/letter bij elke wijziging zodat
-       bezoekers altijd de nieuwste versie laden (statische site, geen build). -->
-  <!-- Meet-tool: tekening uitlezen door te kalibreren + meten -->
-  <div id="meet-modal" class="meet-overlay hidden">
-    <div class="meet-box">
-      <div class="meet-kop">
-        <strong>📐 Maten uitlezen uit tekening</strong>
-        <button class="meet-sluit" id="meet-sluit" title="Sluiten">✕</button>
-      </div>
-      <div class="meet-main">
-        <div class="meet-canvas-wrap"><canvas id="meet-canvas"></canvas></div>
-        <div class="meet-zij">
-          <div class="meet-stap">
-            <div class="meet-stap-kop"><span class="meet-nr" id="meet-nr1">1</span> Schaal instellen</div>
-            <p class="muted small">Klik <strong>twee punten</strong> op een bekende maat in de tekening (bijv. een maatlijn), en vul de echte lengte in.</p>
-            <div class="meet-schaal-invoer">
-              <input type="number" id="meet-echt" placeholder="echte lengte" min="0" step="0.1" disabled>
-              <select id="meet-eenheid"><option value="mm">mm</option><option value="cm" selected>cm</option></select>
-              <button class="btn ghost small-btn" id="meet-schaal-ok" disabled>Zet schaal</button>
-            </div>
-            <div class="muted small" id="meet-schaal-status">Nog geen schaal ingesteld.</div>
-          </div>
-          <div class="meet-stap" id="meet-stap2">
-            <div class="meet-stap-kop"><span class="meet-nr" id="meet-nr2">2</span> Meten</div>
-            <p class="muted small">Klik twee punten; de afstand verschijnt. Wijs toe aan L/B/H.</p>
-            <div class="meet-meting">Laatste meting: <strong id="meet-laatste">—</strong></div>
-            <div class="meet-toewijs">
-              <button class="btn ghost small-btn meet-wijs" data-dim="l" disabled>→ Lengte</button>
-              <button class="btn ghost small-btn meet-wijs" data-dim="b" disabled>→ Breedte</button>
-              <button class="btn ghost small-btn meet-wijs" data-dim="h" disabled>→ Hoogte</button>
-            </div>
-          </div>
-          <div class="meet-resultaat">L <strong id="meet-l">—</strong> · B <strong id="meet-b">—</strong> · H <strong id="meet-h">—</strong> cm</div>
-          <div class="meet-acties">
-            <button class="btn ghost" id="meet-reset">Opnieuw</button>
-            <button class="btn primair" id="meet-overnemen">Overnemen</button>
-          </div>
-        </div>
+  <div class="hero">
+    <div class="hero-in">
+      <h1>Uw product veilig en correct over de grens</h1>
+      <p>Praktische kennis en tools over verpakken, stuwen, lashen, vervoer en exportdocumenten. Uit dagelijkse ervaring met exportverpakking, voor iedereen in de logistiek en de maakindustrie.</p>
+      <div class="knoppen">
+        <a class="knop licht" href="kennisbank/index.html">Naar de kennisbank</a>
+        <a class="knop rand" href="kistadviseur.html">Kistadviseur proberen</a>
       </div>
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="data/types.js?v=20261009a"></script>
-  <script src="data/typecodes.js?v=20261009a"></script>
-  <script src="engine.js?v=20261009a"></script>
-  <script src="app.js?v=20261009a"></script>
+  <main class="wrap">
+    <section class="blok" style="margin-top:8px">
+      <h2>Kennisbank</h2>
+      <p class="intro">Vier thema's, uitgelegd zoals we het op de werkvloer en aan de telefoon uitleggen.</p>
+      <div class="raster">
+        <a class="kaart" href="kennisbank/verpakken.html"><div class="ic">📦</div><h3>Verpakken</h3><p>Kisttypes, hout of karton, ISPM-15, VCI en vochtbescherming.</p></a>
+        <a class="kaart" href="kennisbank/stuwen-lashen.html"><div class="ic">⛓️</div><h3>Stuwen en lashen</h3><p>Lading verdelen, vastzetten en sjorren in container en trailer.</p></a>
+        <a class="kaart" href="kennisbank/vervoer.html"><div class="ic">🚢</div><h3>Vervoer</h3><p>Zee, lucht en weg, containertypes en Incoterms 2020.</p></a>
+        <a class="kaart" href="kennisbank/documenten.html"><div class="ic">🧾</div><h3>Documenten</h3><p>Commercial invoice, packing list, B/L, exportaangifte en CMR.</p></a>
+      </div>
+    </section>
+
+    <section class="blok">
+      <h2>Gratis tools</h2>
+      <p class="intro">Snel een antwoord op de vragen die bij elke zending terugkomen.</p>
+      <div class="raster">
+        <a class="kaart" href="kistadviseur.html"><span class="label">Gratis</span><h3>Kistadviseur</h3><p>Van productmaat en gewicht naar het juiste exportkisttype.</p></a>
+        <a class="kaart" href="tools/containermaten.html"><span class="label">Gratis</span><h3>Containermaten</h3><p>Binnenmaten, deuropening en laadvermogen per containertype.</p></a>
+        <a class="kaart" href="tools/incoterms.html"><span class="label">Gratis</span><h3>Incoterms-wijzer</h3><p>Wie regelt wat, en waar gaat het risico over?</p></a>
+      </div>
+    </section>
+
+    <section class="blok">
+      <h2>Klantenportaal</h2>
+      <p class="intro">Voor wie vaker verzendt: de uitgebreide tools, opgeslagen projecten en direct advies van onze specialisten.</p>
+      <div class="raster">
+        <div class="kaart"><span class="label betaald">Portaal</span><h3>Containerstuwplan</h3><p>Uw colli invoeren en zien hoe ze in de container passen.</p></div>
+        <div class="kaart"><span class="label betaald">Portaal</span><h3>Lashing-calculator</h3><p>Benodigde sjorkracht en aantal spanbanden volgens EN 12195-1.</p></div>
+        <div class="kaart"><span class="label betaald">Portaal</span><h3>Documenten maken</h3><p>Shipping form, B/L-instructie en packing list in één keer goed.</p></div>
+        <div class="kaart"><span class="label betaald">Portaal</span><h3>Vraag een expert</h3><p>Uw verpakkings- of verzendvraag direct bij een specialist.</p></div>
+      </div>
+      <p style="margin-top:16px"><a class="knop" href="portaal.html">Meer over het portaal</a></p>
+    </section>
+  </main>
+
+  <div id="site-voet"></div>
+  <script src="site.js?v=20261211a"></script>
 </body>
 </html>
