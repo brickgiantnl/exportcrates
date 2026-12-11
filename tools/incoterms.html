@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Incoterms-wijzer — Export Crates</title>
+  <meta name="description" content="Per Incoterm 2020 zien wie het transport, de verzekering en de douane regelt, en waar het risico overgaat." />
+  <meta name="theme-color" content="#1f6b4a" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css?v=20261211a" />
+</head>
+<body data-root="../" data-nav="tools">
+  <div id="site-kop"></div>
+  <main class="wrap">
+    <div class="kruimel"><a href="index.html">Tools</a> › Incoterms-wijzer</div>
+    <article class="artikel">
+      <h1>Incoterms-wijzer</h1>
+      <p class="lead">Kies een Incoterm 2020 en zie wie wat regelt. V = verkoper, K = koper.</p>
+      <div class="keuze" id="keuze"></div>
+      <div id="uitleg" class="tip"></div>
+      <div class="tabel-scroll">
+        <table class="tabel" id="tabel">
+          <thead><tr><th>Term</th><th>Vervoer</th><th>Exportaangifte</th><th>Hoofdtransport betaalt</th><th>Verzekering</th><th>Importaangifte en heffingen</th><th>Risico gaat over</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted small">Vereenvoudigd overzicht van Incoterms® 2020 (ICC). Laden en lossen, kosten in de terminal en uitzonderingen staan in de volledige tekst. Vermeld altijd de plaats, bijvoorbeeld "FCA Rotterdam".</p>
+    </article>
+  </main>
+  <script>
+    var T = [
+      ["EXW","Ex Works","alle","K","K","—","K","Als de goederen bij de verkoper klaarstaan, niet geladen","Minimale taak voor de verkoper. Let op: de koper moet de exportaangifte doen, wat voor een buitenlandse koper lastig is. Vaak is FCA beter."],
+      ["FCA","Free Carrier","alle","V","K","—","K","Bij overdracht aan de vervoerder van de koper op de genoemde plaats","De aanbevolen term voor containerzendingen waarbij de koper het transport regelt."],
+      ["CPT","Carriage Paid To","alle","V","V","—","K","Bij overdracht aan de eerste vervoerder","De verkoper betaalt het transport tot de bestemming, maar het risico ligt al vanaf de eerste vervoerder bij de koper."],
+      ["CIP","Carriage and Insurance Paid To","alle","V","V","V (ruime dekking, ICC A)","K","Bij overdracht aan de eerste vervoerder","Als CPT, plus een verzekering met ruime dekking die de verkoper afsluit voor de koper."],
+      ["DAP","Delivered at Place","alle","V","V","—","K","Op de bestemming, klaar om te lossen","De verkoper levert tot de bestemming; de koper lost en klaart in."],
+      ["DPU","Delivered at Place Unloaded","alle","V","V","—","K","Op de bestemming, gelost","Vervangt DAT. De verkoper levert en lost op de bestemming."],
+      ["DDP","Delivered Duty Paid","alle","V","V","—","V","Op de bestemming, klaar om te lossen","Maximale taak voor de verkoper, inclusief invoerrechten en btw in het land van bestemming. Alleen kiezen als u daar zelf kunt inklaren."],
+      ["FAS","Free Alongside Ship","zee","V","K","—","K","Naast het schip in de haven van vertrek","Voor bulk en breakbulk, niet voor containers."],
+      ["FOB","Free on Board","zee","V","K","—","K","Aan boord van het schip in de haven van vertrek","Voor bulk en breakbulk. Bij containers liever FCA."],
+      ["CFR","Cost and Freight","zee","V","V","—","K","Aan boord van het schip in de haven van vertrek","De verkoper betaalt de zeevracht, het risico gaat al in de vertrekhaven over."],
+      ["CIF","Cost, Insurance and Freight","zee","V","V","V (minimale dekking, ICC C)","K","Aan boord van het schip in de haven van vertrek","Als CFR, plus een minimale verzekering. Bij containers liever CIP."]
+    ];
+    var tb = document.querySelector("#tabel tbody"), keuze = document.getElementById("keuze"), uitleg = document.getElementById("uitleg");
+    T.forEach(function (t, i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td><strong>" + t[0] + "</strong><br><span class='muted small'>" + t[1] + "</span></td><td>" + (t[2] === "zee" ? "Zee en binnenvaart" : "Elke wijze") + "</td><td>" + t[3] + "</td><td>" + t[4] + "</td><td>" + t[5] + "</td><td>" + t[6] + "</td><td>" + t[7] + "</td>";
+      tb.appendChild(tr);
+      var b = document.createElement("button"); b.textContent = t[0];
+      b.onclick = function () { kies(i); };
+      keuze.appendChild(b);
+    });
+    function kies(i) {
+      [].forEach.call(tb.children, function (tr, j) { tr.classList.toggle("gekozen", j === i); });
+      [].forEach.call(keuze.children, function (b, j) { b.classList.toggle("actief", j === i); });
+      var t = T[i];
+      uitleg.innerHTML = "<strong>" + t[0] + " — " + t[1] + ".</strong> " + t[8] + "<br><span class='small'>Risico gaat over: " + t[7].toLowerCase() + ".</span>";
+    }
+    kies(1);
+  </script>
+  <div id="site-voet"></div>
+  <script src="../site.js?v=20261211a"></script>
+</body>
+</html>
